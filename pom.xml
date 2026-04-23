@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.example</groupId>
+  <artifactId>d0422_maven</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>d0422_maven</name>
+  <url>http://maven.apache.org</url>
+
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <build>
+    <!--    maven shade plugins 适用于普通Java项目，会将所有的依赖的class文件，都增压打进去
+    生成一个独立的巨型jar,方便开发者直接运行-->
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.4.1</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>com.niust.test.Test</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.1.0-M1</version>
+      <!--      <scope>test</scope>-->
+    </dependency>
+    <!-- Source: https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.44</version>
+      <scope>compile</scope>
+    </dependency>
+    <!--
+    mvn install 依次对当前项目代码进行编译、测试、打包、最后生成项目对应的jar包
+    mvn clean 会把项目根目录下的target目录彻底删除，避免代码修改之后，因为缓存原因导致新代码未能生效
+    mvn clean install 先清理缓存，再执行install操作
+    mvn compile 只编译src/man/java 目录下的所有源代码，生成class文件，不做其他事情
+    mvn test 编译项目，并且运行src/test/java 下的所有单元测试，需要注意的是，test目录下的所有测试代码
+    ，在打包的时候不会出现在jar包中
+    mvn package 在编译和测试完成之后，将所有代码打包成最终格式（jar)
+    mvn deploy 和install相似，但是该指令会把包上传到公司的远程仓库中，方便团队贡献
+     -->
+  </dependencies>
+</project>
